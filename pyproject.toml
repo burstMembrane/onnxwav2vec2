@@ -1,0 +1,35 @@
+[project]
+name = "onnxwav2vec2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "halo>=0.0.31",
+    "librosa",
+    "numba==0.59.0",
+    "optimum[onnxruntime]>=1.17.1",
+    "soundfile>=0.13.1",
+    "torch>=2.8.0",
+    "tqdm>=4.67.1",
+    "transformers>=4.55.4",
+]
+
+
+[project.scripts]
+onnx-wav2vec2 = "onnxwav2vec2.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "editables>=0.5",
+    "hatchling>=1.27.0",
+    "line-profiler>=5.0.0",
+    "mypy>=1.17.1",
+]
+
+[tool.uv.sources]
+librosa = { git = "https://github.com/librosa/librosa.git" }
